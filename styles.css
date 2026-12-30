@@ -1258,3 +1258,334 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Shared Knoree Auth & Per-Product Subscriptions UI */
+.knoree-auth-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.knoree-auth-btn,
+.knoree-auth-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.knoree-auth-btn:hover,
+.knoree-auth-pill:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.knoree-auth-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fafafa;
+  color: #09090b;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.knoree-auth-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 300px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: #111114;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  padding: 12px;
+  display: none;
+  z-index: 60;
+}
+
+.knoree-auth-wrap.is-open .knoree-auth-menu {
+  display: block;
+}
+
+.knoree-acct-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.knoree-acct-user {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.knoree-acct-email {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.knoree-acct-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 10px 0 8px;
+}
+
+.knoree-acct-product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 6px;
+}
+
+.knoree-acct-pname {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.knoree-acct-ptier {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.knoree-acct-ptier span {
+  color: var(--text-secondary);
+}
+
+.knoree-acct-action {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.knoree-acct-action:hover {
+  background: #fafafa;
+  color: #09090b;
+}
+
+.knoree-acct-signout {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.knoree-acct-signout:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.knoree-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.knoree-modal {
+  width: min(560px, 100%);
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: #111114;
+  padding: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+}
+
+.knoree-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.knoree-modal-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.knoree-modal-head h3 {
+  margin: 4px 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.knoree-modal-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.knoree-modal-close {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.knoree-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.knoree-tier-card {
+  text-align: left;
+  padding: 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: #09090b;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.knoree-tier-card.is-selected {
+  border-color: #fafafa;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.knoree-tier-card:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.knoree-tier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.knoree-tier-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.knoree-tier-price {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 6px 0 4px;
+}
+
+.knoree-tier-price span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.knoree-tier-desc {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.knoree-modal-pay {
+  display: block;
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #09090b;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.knoree-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.knoree-modal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.knoree-modal-form input {
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: #09090b;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.knoree-modal-submit {
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #fafafa;
+  background: #fafafa;
+  color: #09090b;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.knoree-modal-submit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
