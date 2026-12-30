@@ -48,6 +48,122 @@
     btn.addEventListener("mouseenter", () => selectSyllable(btn.dataset.key));
   });
 
+  // Industry switcher (Vision page)
+  const INDUSTRIES = {
+    manufacturing: {
+      index: "01 / 06",
+      title: "Manufacturing",
+      summary: "Keep shop floors safer, spot bottlenecks early, and maintain continuous compliance without manual audits.",
+      outcome: "Fewer safety incidents and faster root-cause review across shifts",
+      usecases: [
+        "PPE compliance monitoring for helmets, vests, gloves, and safety zones",
+        "Restricted machinery-zone intrusion alerts when guards or lines are active",
+        "Line downtime, unplanned stoppage, and cycle-time bottleneck detection",
+        "Spill, smoke, and early fire-hazard alerts before escalation"
+      ]
+    },
+    warehousing: {
+      index: "02 / 06",
+      title: "Warehousing",
+      summary: "Improve dock throughput, reduce blind spots between forklifts and pedestrians, and verify shipments visually.",
+      outcome: "Faster dock turnaround and verifiable chain-of-custody clips",
+      usecases: [
+        "Forklift near-miss detection and pedestrian walkway alerts",
+        "Loading bay occupancy, dwell-time, and truck turnaround tracking",
+        "Parcel handling anomalies, damaged-box flags, and mis-sort checks",
+        "After-hours perimeter intrusion and unscheduled dock-door openings"
+      ]
+    },
+    retail: {
+      index: "03 / 06",
+      title: "Retail",
+      summary: "Turn overhead store feeds into live queue intelligence, cleaner aisles, and stronger loss prevention.",
+      outcome: "Shorter checkout waits and lower shrinkage across store locations",
+      usecases: [
+        "Live footfall counting, entry-exit trends, and dwell-area heatmaps",
+        "Checkout queue-length monitoring with instant staff-rebalance alerts",
+        "Empty-shelf and aisle spill alerts for faster floor recovery",
+        "Suspicious loitering, tailgating, and cash-counter exception flags"
+      ]
+    },
+    construction: {
+      index: "04 / 06",
+      title: "Construction",
+      summary: "Monitor active job sites remotely for safety compliance, heavy equipment utilization, and progress tracking.",
+      outcome: "Tighter site safety governance and lower equipment idle cost",
+      usecases: [
+        "Hard-hat, harness, and high-visibility vest detection in active zones",
+        "Heavy machinery idling, movement logging, and crane-zone exclusion alerts",
+        "Unauthorized entry alerts outside shift hours across open perimeters",
+        "Automated daily site-progress snapshots and milestone timelapses"
+      ]
+    },
+    healthcare: {
+      index: "05 / 06",
+      title: "Healthcare & Campuses",
+      summary: "Protect patients, students, and staff with privacy-first alerting that reduces response time during critical events.",
+      outcome: "Faster incident response while keeping video strictly on-premise",
+      usecases: [
+        "Slip, fall, and sudden-collapse alerts in corridors and common areas",
+        "Crowd density and emergency-exit obstruction monitoring",
+        "Unattended baggage or restricted-wing access notifications",
+        "Visitor flow and gate-entry logging across large multi-building campuses"
+      ]
+    },
+    parking: {
+      index: "06 / 06",
+      title: "Parking & Smart Cities",
+      summary: "Automate vehicle flow, spot occupancy, and roadway anomaly detection using existing pole and gate cameras.",
+      outcome: "Smoother traffic flow and instant alerting for blocked lanes or incidents",
+      usecases: [
+        "Automatic number plate recognition (ANPR) and gate-log indexing",
+        "Real-time parking-bay occupancy and illegally parked vehicle flags",
+        "Wrong-way driving, stalled vehicle, and sudden congestion alerts",
+        "Perimeter breach, illegal dumping, and street-lighting outage detection"
+      ]
+    }
+  };
+
+  const industryTabs = Array.from(document.querySelectorAll(".industry-tab"));
+  const industryPanel = document.getElementById("industry-panel");
+  const industryIndex = document.getElementById("industry-index");
+  const industryTitle = document.getElementById("industry-title");
+  const industrySummary = document.getElementById("industry-summary");
+  const industryOutcome = document.getElementById("industry-outcome-text");
+  const industryUsecases = document.getElementById("industry-usecases");
+
+  function selectIndustry(key) {
+    const data = INDUSTRIES[key];
+    if (!data || !industryPanel) return;
+
+    industryTabs.forEach((tab) => {
+      const active = tab.dataset.industry === key;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    industryPanel.style.opacity = "0";
+    window.setTimeout(() => {
+      if (industryIndex) industryIndex.textContent = data.index;
+      if (industryTitle) industryTitle.textContent = data.title;
+      if (industrySummary) industrySummary.textContent = data.summary;
+      if (industryOutcome) industryOutcome.textContent = data.outcome;
+      if (industryUsecases) {
+        industryUsecases.innerHTML = data.usecases
+          .map(
+            (text, i) =>
+              `<li><span class="usecase-num">0${i + 1}</span><span>${text}</span></li>`
+          )
+          .join("");
+      }
+      industryPanel.style.opacity = "1";
+    }, 90);
+  }
+
+  industryTabs.forEach((tab) => {
+    tab.addEventListener("click", () => selectIndustry(tab.dataset.industry));
+  });
+
   // One-click copy email
   const copyBtn = document.getElementById("copy-email-btn");
   const copyLabel = document.getElementById("copy-label");
