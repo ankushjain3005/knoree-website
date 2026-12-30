@@ -13,7 +13,6 @@ Official website for **Knoree Labs Private Limited** — **Kno · Re · E** (*Kn
 
 - `knoree.com`
 - `knoree.in`
-- `knoree.ai`
 
 ## Local Preview
 
