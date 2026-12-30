@@ -274,4 +274,89 @@
   } else {
     reveals.forEach((el) => el.classList.add("is-in"));
   }
+
+  // Cross-site funnel beacon (privacy-safe aggregate counts only)
+  (() => {
+    const TRACK_URL = "https://lutdesk.knoree.com/api/track";
+    const host = window.location.hostname.toLowerCase();
+    if (host !== "knoree.com" && host !== "www.knoree.com" && host !== "vision.knoree.com") {
+      return;
+    }
+    const site = host === "vision.knoree.com" ? "vision" : "knoree";
+    const INTERNAL_HOSTS = new Set(["knoree.com", "vision.knoree.com", "lutdesk.knoree.com", "auth.knoree.com"]);
+
+    function istDateKey() {
+      return new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
+    }
+
+    function resolveRef() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const utm = (params.get("utm_source") || "").trim().toLowerCase();
+        if (utm) {
+          sessionStorage.setItem("knoree_utm_source", utm.slice(0, 32));
+          return utm.slice(0, 32);
+        }
+        const cached = sessionStorage.getItem("knoree_utm_source");
+        if (cached) return cached;
+        if (document.referrer) {
+          const refHost = new URL(document.referrer).hostname.replace(/^www\./, "").toLowerCase();
+          if (refHost && !INTERNAL_HOSTS.has(refHost)) return refHost.slice(0, 32);
+        }
+      } catch {
+        // Ignore storage/URL parsing errors
+      }
+      return "direct";
+    }
+
+    function sendMetric(event, pathOverride, refOverride) {
+      try {
+        const payload = JSON.stringify({
+          site,
+          event,
+          path: pathOverride || window.location.pathname || "/",
+          ref: refOverride || ""
+        });
+        if (typeof navigator.sendBeacon === "function") {
+          const blob = new Blob([payload], { type: "application/json" });
+          if (navigator.sendBeacon(TRACK_URL, blob)) return;
+        }
+        fetch(TRACK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true
+        }).catch(() => {});
+      } catch {
+        // Ignore tracking errors
+      }
+    }
+
+    const source = resolveRef();
+    try {
+      const today = istDateKey();
+      if (localStorage.getItem("knoree_visit_day") !== today) {
+        localStorage.setItem("knoree_visit_day", today);
+        sendMetric("session_start", window.location.pathname, source);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    sendMetric("page_view", window.location.pathname, source);
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (href.includes("lutdesk.knoree.com")) {
+        sendMetric("cta_click", `${site}_to_lutdesk`);
+      } else if (href.includes("vision.knoree.com") && site === "knoree") {
+        sendMetric("cta_click", "knoree_to_vision");
+      } else if (href.includes("jewelguard")) {
+        sendMetric("cta_click", `${site}_to_jewelguard`);
+      } else if (href.startsWith("mailto:")) {
+        sendMetric("cta_click", `${site}_pilot_email`);
+      }
+    });
+  })();
 })();
