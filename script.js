@@ -93,7 +93,7 @@
   // Industry switcher (Vision page)
   const INDUSTRIES = {
     manufacturing: {
-      index: "01 / 06",
+      index: "01 / 07",
       title: "Manufacturing",
       summary: "Keep shop floors safer, spot bottlenecks early, and maintain continuous compliance without manual audits.",
       outcome: "Fewer safety incidents and faster root-cause review across shifts",
@@ -105,7 +105,7 @@
       ]
     },
     warehousing: {
-      index: "02 / 06",
+      index: "02 / 07",
       title: "Warehousing",
       summary: "Improve dock throughput, reduce blind spots between forklifts and pedestrians, and verify shipments visually.",
       outcome: "Faster dock turnaround and verifiable chain-of-custody clips",
@@ -117,7 +117,7 @@
       ]
     },
     retail: {
-      index: "03 / 06",
+      index: "03 / 07",
       title: "Retail",
       summary: "Turn overhead store feeds into live queue intelligence, cleaner aisles, and stronger loss prevention.",
       outcome: "Shorter checkout waits and lower shrinkage across store locations",
@@ -129,7 +129,7 @@
       ]
     },
     construction: {
-      index: "04 / 06",
+      index: "04 / 07",
       title: "Construction",
       summary: "Monitor active job sites remotely for safety compliance, heavy equipment utilization, and progress tracking.",
       outcome: "Tighter site safety governance and lower equipment idle cost",
@@ -141,7 +141,7 @@
       ]
     },
     healthcare: {
-      index: "05 / 06",
+      index: "05 / 07",
       title: "Healthcare & Campuses",
       summary: "Protect patients, students, and staff with privacy-first alerting that reduces response time during critical events.",
       outcome: "Faster incident response while keeping video strictly on-premise",
@@ -153,7 +153,7 @@
       ]
     },
     parking: {
-      index: "06 / 06",
+      index: "06 / 07",
       title: "Parking & Smart Cities",
       summary: "Automate vehicle flow, spot occupancy, and roadway anomaly detection using existing pole and gate cameras.",
       outcome: "Smoother traffic flow and instant alerting for blocked lanes or incidents",
@@ -162,6 +162,18 @@
         "Real-time parking-bay occupancy and illegally parked vehicle flags",
         "Wrong-way driving, stalled vehicle, and sudden congestion alerts",
         "Perimeter breach, illegal dumping, and street-lighting outage detection"
+      ]
+    },
+    jewellery: {
+      index: "07 / 07",
+      title: "Jewellery Showrooms",
+      summary: "JewelGuard AI catches subtle counter theft, swaps, and after-hours intrusion on your existing showroom CCTV — with zero false alarms during normal browsing.",
+      outcome: "Instant photo alerts in ~2 seconds and 10-second session lookup instead of 6+ hours of DVR scrubbing",
+      usecases: [
+        "Counter concealment, palming, and staff-side showcase reach detection",
+        "Zero-false-alarm tray custody tracking — normal inspection never alerts",
+        "24/7 after-hours intrusion monitoring with critical WhatsApp/Telegram alerts",
+        "VIP arrival notifications and >90s unattended customer rescue alerts"
       ]
     }
   };
