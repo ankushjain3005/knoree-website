@@ -24,7 +24,7 @@ import {
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAMMEbG1NdHgsD4G1jIdd_On0uigzlVoo0",
   appId: "1:253608277315:web:f9ede33601b02ecab4abf6",
-  authDomain: "lutdesk.knoree.com",
+  authDomain: "auth.knoree.com",
   messagingSenderId: "253608277315",
   projectId: "lutdesk-prod-2026",
   storageBucket: "lutdesk-prod-2026.firebasestorage.app",
