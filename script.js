@@ -48,6 +48,48 @@
     btn.addEventListener("mouseenter", () => selectSyllable(btn.dataset.key));
   });
 
+  // Nav Solutions dropdown (click / touch / Escape / outside-click)
+  const dropdowns = Array.from(document.querySelectorAll("[data-dropdown]"));
+  dropdowns.forEach((dropdown) => {
+    const trigger = dropdown.querySelector(".nav-dropdown-trigger");
+    if (!trigger) return;
+
+    const setOpen = (open) => {
+      dropdown.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+    };
+
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !dropdown.classList.contains("is-open");
+      dropdowns.forEach((other) => {
+        if (other !== dropdown) {
+          other.classList.remove("is-open");
+          const otherTrigger = other.querySelector(".nav-dropdown-trigger");
+          if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+        }
+      });
+      setOpen(willOpen);
+    });
+
+    dropdown.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    dropdowns.forEach((dropdown) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove("is-open");
+        const trigger = dropdown.querySelector(".nav-dropdown-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
   // Industry switcher (Vision page)
   const INDUSTRIES = {
     manufacturing: {

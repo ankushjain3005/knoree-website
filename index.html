@@ -35,7 +35,21 @@
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#focus">Focus</a>
-        <a href="vision/">Vision</a>
+        <div class="nav-dropdown" data-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Solutions <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="https://vision.knoree.com" class="dropdown-item" role="menuitem">
+              <div class="dropdown-item-head">
+                <span class="dropdown-title">Knoree Vision</span>
+                <span class="dropdown-arrow" aria-hidden="true">↗</span>
+              </div>
+              <span class="dropdown-desc">CCTV Footage Intelligence</span>
+            </a>
+            <div class="dropdown-footer">More vertical solutions in development</div>
+          </div>
+        </div>
         <a href="#ethos">Ethos</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
@@ -123,7 +137,7 @@
             <p>
               Applied machine learning, autonomous agent workflows, and domain-specific AI tools engineered for reliability in production.
             </p>
-            <a href="vision/" class="card-link">Explore CCTV Footage Intelligence <span aria-hidden="true">→</span></a>
+            <a href="https://vision.knoree.com" class="card-link">Explore CCTV Footage Intelligence <span aria-hidden="true">→</span></a>
             <div class="card-footer">
               <span>Agents</span>
               <span>Inference</span>
