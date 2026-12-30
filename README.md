@@ -1,6 +1,6 @@
 # Knoree
 
-Official website for **Knoree Labs Private Limited** — **Kno · Re · E** (*Knowledge · Research · Engineering*).
+Official website for **Knoree Labs** — **Kno · Re · E** (*Knowledge · Research · Engineering*).
 
 ## Focus Areas
 
