@@ -3,6 +3,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
+  signInWithCustomToken,
   signInWithPopup,
   signOut,
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -116,10 +117,62 @@ function showAuthToast(msg) {
   alert(msg);
 }
 
+const SSO_BASE = "https://lutdesk.knoree.com/api/sso";
+const SSO_LOGGED_OUT_KEY = "knoree_sso_logged_out";
+let lastSyncedSsoUid = null;
+let ssoAttempted = false;
+
+async function syncSsoSession(user, force = false) {
+  if (!user) return;
+  if (!force && lastSyncedSsoUid === user.uid) return;
+  try {
+    const idToken = await user.getIdToken();
+    const res = await fetch(`${SSO_BASE}/session`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken }),
+    });
+    if (res.ok) {
+      lastSyncedSsoUid = user.uid;
+      try { sessionStorage.removeItem(SSO_LOGGED_OUT_KEY); } catch {}
+    }
+  } catch {}
+}
+
+async function tryRestoreSsoSession() {
+  if (auth.currentUser) return;
+  try {
+    if (sessionStorage.getItem(SSO_LOGGED_OUT_KEY) === "1") return;
+  } catch {}
+  try {
+    const res = await fetch(`${SSO_BASE}/token`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data?.authenticated && data?.customToken) {
+      await signInWithCustomToken(auth, data.customToken);
+    }
+  } catch {}
+}
+
+async function clearSsoSession() {
+  lastSyncedSsoUid = null;
+  try { sessionStorage.setItem(SSO_LOGGED_OUT_KEY, "1"); } catch {}
+  try {
+    await fetch(`${SSO_BASE}/logout`, { method: "POST", credentials: "include" });
+  } catch {}
+}
+
 async function handleSignIn() {
   try {
     const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth, provider);
+    const cred = await signInWithPopup(auth, provider);
+    try { sessionStorage.removeItem(SSO_LOGGED_OUT_KEY); } catch {}
+    await syncSsoSession(cred.user, true);
   } catch (err) {
     const msg = err?.code === "auth/popup-closed-by-user"
       ? "Sign-in cancelled."
@@ -129,6 +182,7 @@ async function handleSignIn() {
 }
 
 async function handleSignOut() {
+  await clearSsoSession();
   await signOut(auth);
   closeAuthMenu();
 }
@@ -383,7 +437,15 @@ onAuthStateChanged(auth, async (user) => {
   subsMap = {};
   renderAuthSlot();
 
-  if (!user) return;
+  if (!user) {
+    if (!ssoAttempted) {
+      ssoAttempted = true;
+      void tryRestoreSsoSession();
+    }
+    return;
+  }
+
+  void syncSsoSession(user);
 
   try {
     const acctRef = doc(db, "knoreeAccounts", user.uid);

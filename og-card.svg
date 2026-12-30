@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#09090b"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="20" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <path d="M44 90 V44 H90 M1110 44 H1156 V90 M1156 540 V586 H1110 M90 586 H44 V540" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>
+  <rect x="88" y="96" width="52" height="52" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <text x="114" y="132" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, Menlo, monospace" font-size="28" font-weight="600">k</text>
+  <text x="160" y="133" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="600" letter-spacing="-1">knoree</text>
+  <text x="88" y="275" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="500" letter-spacing="-2.5">Knowledge · Research</text>
+  <text x="88" y="355" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="500" letter-spacing="-2.5">Engineering.</text>
+  <text x="88" y="435" fill="#71717a" font-family="ui-monospace, Menlo, monospace" font-size="20" letter-spacing="2">QUANT  ·  VISION  ·  JEWELGUARD  ·  LUTDESK</text>
+  <circle cx="960" cy="315" r="128" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <circle cx="960" cy="315" r="88" fill="none" stroke="rgba(255,255,255,0.18)" stroke-dasharray="4 6"/>
+  <circle cx="960" cy="315" r="46" fill="#0d0d10" stroke="#fafafa" stroke-width="1.8"/>
+  <text x="960" y="326" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="600">K</text>
+  <text x="88" y="538" fill="#a1a1aa" font-family="ui-monospace, Menlo, monospace" font-size="18" letter-spacing="1">knoree.com</text>
+</svg>
