@@ -755,7 +755,113 @@ body {
 
 /* Subpage hero & Vision page components */
 .hero-compact {
-  padding: 96px 0 80px;
+  padding: 88px 0 76px;
+}
+
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.vision-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(75% 70% at 55% 45%, rgba(255, 255, 255, 0.045) 0%, rgba(9, 9, 11, 0) 72%),
+    var(--surface);
+  overflow: hidden;
+}
+
+.vision-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cctv-pulse {
+  animation: cctv-pulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.cctv-cone-dash {
+  animation: cctv-dash 18s linear infinite;
+}
+
+.cctv-scan-line {
+  animation: cctv-scan 4.2s ease-in-out infinite;
+}
+
+.cctv-reticle {
+  animation: cctv-reticle 3.8s ease-in-out infinite;
+}
+
+@keyframes cctv-pulse {
+  0%, 100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes cctv-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes cctv-scan {
+  0%, 100% {
+    opacity: 0.1;
+    transform: translateY(-6px);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes cctv-reticle {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cctv-pulse,
+  .cctv-cone-dash,
+  .cctv-scan-line,
+  .cctv-reticle {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .vision-art {
+    max-width: 480px;
+  }
 }
 
 .page-title {

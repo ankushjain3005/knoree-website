@@ -35,7 +35,21 @@
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="../">Home</a>
-        <a href="#capabilities">Capabilities</a>
+        <div class="nav-dropdown" data-dropdown>
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Solutions <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="https://vision.knoree.com" class="dropdown-item is-active" role="menuitem" aria-current="page">
+              <div class="dropdown-item-head">
+                <span class="dropdown-title">Knoree Vision</span>
+                <span class="dropdown-badge">Current</span>
+              </div>
+              <span class="dropdown-desc">CCTV Footage Intelligence</span>
+            </a>
+            <div class="dropdown-footer">More vertical solutions in development</div>
+          </div>
+        </div>
         <a href="#industries">Industries</a>
         <a href="#contact" class="nav-cta">Request Pilot</a>
       </nav>
@@ -44,33 +58,131 @@
 
   <main id="top">
     <section class="hero hero-compact">
-      <div class="container">
-        <div class="hero-eyebrow reveal">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Knoree Vision · Footage Intelligence</span>
+      <div class="container hero-split">
+        <div class="hero-copy">
+          <div class="hero-eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Knoree Vision · Footage Intelligence</span>
+          </div>
+
+          <h1 class="page-title reveal">
+            Turn existing CCTV cameras into real-time intelligence.
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            Most cameras only record after something goes wrong. Knoree Vision plugs directly into your existing
+            <strong>RTSP</strong>, <strong>ONVIF</strong>, or <strong>NVR</strong> streams to detect events live,
+            answer plain-English video searches, and automate alerts across any industry — without replacing hardware.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="mailto:hello@knoree.com?subject=Knoree%20Vision%20Pilot" class="btn btn-primary">Request a Pilot</a>
+            <a href="#industries" class="btn btn-ghost">Explore Industries</a>
+          </div>
+
+          <div class="pillar-strip reveal" aria-label="Supported standards">
+            <span>RTSP / ONVIF</span>
+            <span class="sep">·</span>
+            <span>Existing DVRs &amp; NVRs</span>
+            <span class="sep">·</span>
+            <span>On-Premise or Private Cloud</span>
+          </div>
         </div>
 
-        <h1 class="page-title reveal">
-          Turn existing CCTV cameras into real-time intelligence.
-        </h1>
+        <div class="vision-art reveal" aria-hidden="true">
+          <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer blueprint crop marks -->
+            <path d="M16 34V16H34M386 16H404V34M404 306V324H386M34 324H16V306" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-linecap="square"/>
+            <text x="28" y="34" fill="rgba(255,255,255,0.34)" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1.2">CAM-01 · RTSP</text>
+            <circle cx="380" cy="30" r="3" fill="#fafafa" class="cctv-pulse"/>
+            <text x="348" y="33.5" fill="rgba(255,255,255,0.48)" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">LIVE</text>
 
-        <p class="hero-subtitle reveal">
-          Most cameras only record after something goes wrong. Knoree Vision plugs directly into your existing
-          <strong>RTSP</strong>, <strong>ONVIF</strong>, or <strong>NVR</strong> streams to detect events live,
-          answer plain-English video searches, and automate alerts across any industry — without replacing hardware.
-        </p>
+            <!-- Faint reference crosshairs & arcs -->
+            <line x1="20" y1="220" x2="400" y2="220" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 6"/>
+            <path d="M210 156 A 140 140 0 0 1 346 276" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <path d="M210 156 A 190 190 0 0 1 386 296" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="2 6"/>
 
-        <div class="hero-actions reveal">
-          <a href="mailto:hello@knoree.com?subject=Knoree%20Vision%20Pilot" class="btn btn-primary">Request a Pilot</a>
-          <a href="#industries" class="btn btn-ghost">Explore Industries</a>
-        </div>
+            <!-- Field-of-view scan cone projecting from lens -->
+            <defs>
+              <linearGradient id="fov-grad-sub" x1="210" y1="154" x2="388" y2="292" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fafafa" stop-opacity="0.16"/>
+                <stop offset="65%" stop-color="#fafafa" stop-opacity="0.04"/>
+                <stop offset="100%" stop-color="#fafafa" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <polygon points="212,140 392,190 392,302 198,176" fill="url(#fov-grad-sub)"/>
+            <line x1="212" y1="140" x2="392" y2="190" stroke="rgba(255,255,255,0.34)" stroke-width="1" stroke-dasharray="5 5" class="cctv-cone-dash"/>
+            <line x1="198" y1="176" x2="392" y2="302" stroke="rgba(255,255,255,0.34)" stroke-width="1" stroke-dasharray="5 5" class="cctv-cone-dash"/>
+            <!-- Subtle inner scan beam -->
+            <line x1="234" y1="174" x2="380" y2="246" stroke="rgba(255,255,255,0.45)" stroke-width="1" stroke-dasharray="3 4" class="cctv-scan-line"/>
 
-        <div class="pillar-strip reveal" aria-label="Supported standards">
-          <span>RTSP / ONVIF</span>
-          <span class="sep">·</span>
-          <span>Existing DVRs &amp; NVRs</span>
-          <span class="sep">·</span>
-          <span>On-Premise or Private Cloud</span>
+            <!-- Detection reticle 1 (Object) -->
+            <g class="cctv-reticle">
+              <path d="M294 218V208H304M342 208H352V218M352 256V266H342M304 266H294V256" stroke="rgba(255,255,255,0.72)" stroke-width="1.3"/>
+              <rect x="301" y="215" width="44" height="44" stroke="rgba(255,255,255,0.14)" stroke-dasharray="2 3"/>
+              <circle cx="323" cy="237" r="2.2" fill="#fafafa"/>
+              <text x="294" y="201" fill="rgba(255,255,255,0.58)" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="0.8">OBJ-01</text>
+            </g>
+
+            <!-- Detection reticle 2 (Zone) -->
+            <g opacity="0.65">
+              <path d="M356 264V257H363M384 257H391V264M391 286V293H384M363 293H356V286" stroke="rgba(255,255,255,0.48)" stroke-width="1.1"/>
+              <text x="356" y="251" fill="rgba(255,255,255,0.38)" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="0.6">ZONE-A</text>
+            </g>
+
+            <!-- CCTV wall mount & bracket -->
+            <g stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Wall plate -->
+              <rect x="36" y="168" width="14" height="74" rx="2.5" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" fill="rgba(255,255,255,0.03)"/>
+              <line x1="28" y1="162" x2="36" y2="162" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+              <line x1="28" y1="248" x2="36" y2="248" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+              <circle cx="43" cy="180" r="2" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+              <circle cx="43" cy="230" r="2" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+
+              <!-- Articulated arm -->
+              <path d="M50 196H94L118 168" stroke="rgba(255,255,255,0.82)" stroke-width="1.6"/>
+              <path d="M50 214H102L130 179" stroke="rgba(255,255,255,0.82)" stroke-width="1.6"/>
+              <circle cx="98" cy="205" r="7.5" stroke="rgba(255,255,255,0.82)" stroke-width="1.4" fill="#09090b"/>
+              <circle cx="98" cy="205" r="2.2" fill="rgba(255,255,255,0.7)"/>
+
+              <!-- Swivel joint under camera -->
+              <rect x="115" y="152" width="24" height="12" rx="2" transform="rotate(24 127 158)" stroke="rgba(255,255,255,0.78)" stroke-width="1.3" fill="#09090b"/>
+            </g>
+
+            <!-- CCTV Camera Body (angled 24 deg downward right) -->
+            <g transform="translate(152, 134) rotate(24)" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Rear housing cap -->
+              <path d="M-64 -22H-56V22H-64A6 6 0 0 1 -70 16V-16A6 6 0 0 1 -64 -22Z" stroke="rgba(255,255,255,0.72)" stroke-width="1.4" fill="rgba(255,255,255,0.03)"/>
+              <!-- Main chassis -->
+              <rect x="-56" y="-25" width="108" height="50" rx="5" stroke="#fafafa" stroke-width="1.8" fill="#09090b"/>
+              <!-- Upper angled sun/rain visor hood -->
+              <path d="M-50 -25L-40 -36H64L74 -20H52V-25H-50Z" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" fill="rgba(255,255,255,0.035)"/>
+              <!-- Side contour line & cooling ribs -->
+              <line x1="-56" y1="6" x2="52" y2="6" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              <line x1="-44" y1="-13" x2="-16" y2="-13" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+              <line x1="-44" y1="-8" x2="-16" y2="-8" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+              <line x1="-44" y1="-3" x2="-16" y2="-3" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+              <!-- Subtle knoree status dot on body -->
+              <circle cx="32" cy="-12" r="2.6" fill="#fafafa" class="cctv-pulse"/>
+              <line x1="12" y1="14" x2="36" y2="14" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+
+              <!-- Front recessed lens barrel -->
+              <rect x="52" y="-19" width="14" height="38" rx="2" stroke="#fafafa" stroke-width="1.6" fill="#09090b"/>
+              <ellipse cx="66" cy="0" rx="5.5" ry="17" stroke="#fafafa" stroke-width="1.6" fill="#09090b"/>
+              <ellipse cx="66" cy="0" rx="3.4" ry="11.2" stroke="rgba(255,255,255,0.68)" stroke-width="1.2"/>
+              <ellipse cx="66" cy="0" rx="1.6" ry="5.5" stroke="#fafafa" stroke-width="1"/>
+              <!-- Tiny IR LED ring dots -->
+              <circle cx="62" cy="-14" r="1.2" fill="rgba(255,255,255,0.65)"/>
+              <circle cx="62" cy="14" r="1.2" fill="rgba(255,255,255,0.65)"/>
+
+              <!-- Rear cable tail curving down to bracket -->
+              <path d="M-70 2C-86 2 -92 22 -84 40C-78 52 -64 56 -52 54" stroke="rgba(255,255,255,0.42)" stroke-width="1.3" stroke-dasharray="2 0"/>
+            </g>
+
+            <!-- Technical footer annotation -->
+            <line x1="28" y1="302" x2="112" y2="302" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+            <text x="28" y="314" fill="rgba(255,255,255,0.34)" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="0.8">FOV 104° · EDGE / ON-PREM</text>
+          </svg>
         </div>
       </div>
     </section>
