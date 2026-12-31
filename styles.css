@@ -150,6 +150,8 @@ body {
   border: 1px solid var(--border-strong);
   color: var(--text) !important;
   background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.18s ease, border-color 0.18s ease !important;
 }
 
@@ -207,10 +209,8 @@ body {
   padding: 8px;
   border-radius: 12px;
   border: 1px solid var(--border-strong);
-  background: rgba(14, 14, 17, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  background: #0d0d10;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -1109,17 +1109,25 @@ body {
   }
 
   .nav {
-    gap: 10px;
+    gap: 8px;
   }
 
   .nav-cta {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+
+  .knoree-auth-btn,
+  .knoree-auth-pill {
     padding: 5px 10px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .nav-dropdown-menu {
-    right: -68px;
-    min-width: 236px;
+    right: -120px;
+    width: min(252px, calc(100vw - 28px));
+    min-width: 0;
   }
 
   .email-row {
