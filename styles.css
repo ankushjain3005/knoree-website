@@ -1108,24 +1108,36 @@ body {
     display: none;
   }
 
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+  }
+
   .nav {
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .nav-dropdown-trigger {
+    font-size: 0.78rem;
   }
 
   .nav-cta {
-    padding: 5px 9px;
-    font-size: 0.78rem;
+    padding: 4px 8px;
+    font-size: 0.74rem;
   }
 
   .knoree-auth-btn,
   .knoree-auth-pill {
-    padding: 5px 10px;
-    font-size: 0.78rem;
+    padding: 4px 9px;
+    font-size: 0.74rem;
     white-space: nowrap;
   }
 
   .nav-dropdown-menu {
-    right: -120px;
+    right: -112px;
     width: min(252px, calc(100vw - 28px));
     min-width: 0;
   }

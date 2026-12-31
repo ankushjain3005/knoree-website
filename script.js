@@ -282,6 +282,18 @@
     if (host !== "knoree.com" && host !== "www.knoree.com" && host !== "vision.knoree.com") {
       return;
     }
+    try {
+      if (navigator.webdriver) return;
+      const nt = new URLSearchParams(window.location.search).get("notrack");
+      if (nt === "1") {
+        localStorage.setItem("knoree_no_track", "1");
+        return;
+      }
+      if (nt === "0") localStorage.removeItem("knoree_no_track");
+      if (localStorage.getItem("knoree_no_track") === "1") return;
+    } catch {
+      // Ignore storage errors
+    }
     const site = host === "vision.knoree.com" ? "vision" : "knoree";
     const INTERNAL_HOSTS = new Set(["knoree.com", "vision.knoree.com", "lutdesk.knoree.com", "auth.knoree.com"]);
 
