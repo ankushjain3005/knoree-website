@@ -330,12 +330,12 @@
           ref: refOverride || ""
         });
         if (typeof navigator.sendBeacon === "function") {
-          const blob = new Blob([payload], { type: "application/json" });
+          const blob = new Blob([payload], { type: "text/plain" });
           if (navigator.sendBeacon(TRACK_URL, blob)) return;
         }
         fetch(TRACK_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain" },
           body: payload,
           keepalive: true
         }).catch(() => {});
